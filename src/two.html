@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+    /* Container for the products */
+    .product-container {
+        display: flex;         /* This makes the cards horizontal */
+        flex-wrap: wrap;       /* This allows cards to wrap to next line on small screens */
+        gap: 20px;             /* Adds space between cards */
+        padding: 20px;
+        justify-content: center; /* Centers cards in the middle of the screen */
+    }
+
+    /* Individual Card Styling */
+    .card {
+        width: 18rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        background-color: #fff;
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .card:hover {
+        transform: scale(1.02); /* Slight zoom effect on hover */
+    }
+
+    /* Image styling */
+    .card-img-top {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;    /* Ensures images don't look stretched */
+    }
+
+    /* Text and Price */
+    .card-body {
+        padding: 15px;
+    }
+
+    .category-header {
+        text-align: center;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+
+    .price {
+        color: red;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    /* Button styling */
+    .btn-primary {
+        display: inline-block;
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+    footer {
+    background-color: #222;
+    color: #fff;
+    padding: 40px 10% 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap; /* Allows sections to stack on mobile */
+    gap: 20px;
+}
+
+/* Common styling for all footer divs */
+.footer div {
+    flex: 1;
+    min-width: 250px; /* Ensures they don't get too thin */
+}
+
+/* Links and text styling */
+footer a, footer p {
+    display: block;
+    color: #bbb;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+footer a:hover {
+    color: #fff;
+}
+
+/* Newsletter section styling */
+.two input {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    width: 80%;
+    margin-bottom: 10px;
+}
+
+.two button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.two button:hover {
+    background-color: #0056b3;
+}
+
+/* Social media links layout */
+.three a {
+    display: inline-block;
+    margin-right: 15px;
+}
+</style>
+</head>
+<body>
+<nav class="navbar bg-danger" data-bs-theme="dark">
+    <div class="container-fluid">
+        <nav class="navbar bg-body-tertiary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <img src="mgklogo.jpg" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
+                    MGK
+                </a>
+            </div>
+        </nav>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Men</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">WoMen</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Kids</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Electronics
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Mobile</a></li>
+                        <li><a class="dropdown-item" href="#">Laptop</a></li>
+                        <li><a class="dropdown-item" href="#">Speakers</a></li>
+                        <li><a class="dropdown-item" href="#">TV</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+<div id="carouselExampleIndicators" class="carousel slide">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner" width="300px" height="300px">
+        <div class="carousel-item active">
+            <img src="Banner11.jpg" width="200px" height="200px" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item">
+            <img src="Banner22.jpg" width="200px" height="200px" class="d-block w-100" alt="...">
+        </div>
+        <div class="carousel-item">
+            <img src="Banner3.jpg" width="200px" height="200px" class="d-block w-100" alt="...">
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+<h4>Mens fashion</h4>
+<div class="container-fluid">
+    <div class="d-flex">
+        <div class="card" style="width: 18rem;">
+            <img src="Men1.jpg" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">HKV FASHION </h5>
+                <p class="card-text">Men Regular Fit Checkered Spread Collar Casual Shirt</p>
+                <p style="color:red">₹999</p>
+                <a href="#" class="btn btn-primary">Add to cart</a>
+            </div>
+        </div>
+        <div class="card" style="width: 18rem;">
+            <img src="Men2.jpg" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">URBAN BUCCACHI </h5>
+                <p class="card-text">Men Regular Fit Striped Lapel Collar Casual</p>
+                <p style="color:red">₹300</p>
+                <a href="#" class="btn btn-primary">Add to cart</a>
+            </div>
+        </div>
+        <div class="card" style="width: 18rem;">
+            <img src="Men3.jpg" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">ShadowKnight </h5>
+                <p class="card-text">Men Regular Fit Checkered Spread Collar Casual</p>
+                <p style="color:red">₹1999</p>
+                <a href="#" class="btn btn-primary">Add to cart</a>
+            </div>
+        </div>
+        <div class="card" style="width: 18rem;">
+            <img src="men4.jpg" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">HKV FASHION </h5>
+                <p class="card-text">Men Regular Fit Solid Spread Collar Casual </p>
+                <p style="color:red">₹2999</p>
+                <a href="#" class="btn btn-primary">Add to cart</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="footer" style="background-color:grey">
+    <div class="one" style="text-align:left">
+        <a href="">Contact us</a>
+        <p>support@gmail.com/p>
+        <p>1st floor bvr building,Veeranapalya</p>
+        <p>banglore 566450</p>
+    </div>
+    <div class="two" style="text-align:center">
+        <input type="email" placeholder="Enetr mail"><br>
+        <button>Subscribe</button>
+    </div>
+    <div class="three" style="text-align:right">
+        <a href="">Instagram</a>
+        <a href="">Facebook</a>
+        <a href="">Twiter</a>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
